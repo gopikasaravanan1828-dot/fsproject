@@ -1,7 +1,17 @@
 import axios from 'axios';
 
+const configuredApiUrl =
+  import.meta.env.VITE_API_URL || 'https://fspjbackend.onrender.com';
+let normalizedApiUrl = configuredApiUrl;
+while (normalizedApiUrl.endsWith('/')) {
+  normalizedApiUrl = normalizedApiUrl.slice(0, -1);
+}
+const apiBaseUrl = normalizedApiUrl.endsWith('/api')
+  ? normalizedApiUrl
+  : `${normalizedApiUrl}/api`;
+
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || '/api',
+  baseURL: apiBaseUrl,
   withCredentials: true,
   headers: {
     'Content-Type': 'application/json',
